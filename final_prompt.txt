@@ -1,0 +1,56 @@
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+
+## Repository
+- Repo: pallets/jinja
+- Local repo: /tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo  (read & edit files here)
+- Docker container: bugbash-1b7a8aec  (test here, repo mounted at /repo)
+
+## Problem Statement
+## Template-specific globals stopped overriding environment globals after update
+
+Hi,
+
+I just updated Jinja2 to the latest dev version and something that used to work perfectly is now broken.
+
+I have a setup where I define some default global variables on my Jinja environment, and then when loading certain templates I pass in template-specific globals that are supposed to override those defaults. For example, I have a global `title` variable set to a default value, and certain pages pass their own `title` when loading the template.
+
+Before the update, the template-specific value would win — if I set `title` to "Welcome" on the environment and then loaded a template with `title` set to "About Us", the template would render with "About Us". Now it just ignores the template-level value and always uses the environment default.
+
+This breaks my entire site because I rely on this override behavior for things like page titles, breadcrumbs, and per-page configuration. Every page now shows the same default values instead of the customized ones.
+
+I'm seeing this with both templates that use `extends` and `include` — basically any template loaded through `get_template` with custom globals seems affected.
+
+I'm not sure what changed — maybe something with how the variable lookup chain works? Or possibly a caching issue where the environment values are getting baked in too early? I tried clearing my bytecode cache but that didn't help.
+
+Using Python 3.12 on Ubuntu 22.04. This worked fine on the previous stable release.
+
+Would really appreciate a fix for this — it's a showstopper for deploying our site updates.
+
+## Setup (if needed)
+```bash
+docker exec bugbash-1b7a8aec bash -c "cd /repo && pip install -e ."
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-1b7a8aec bash -c "cd /repo && python3 -m pytest tests/test_regression.py::TestBug::test_cached_extends[extends] tests/test_regression.py::TestBug::test_cached_extends[include] -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the source code at /tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo.
+   Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo.
+4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-1b7a8aec bash -c "cd /repo && python3 -m pytest tests/test_regression.py::TestBug::test_cached_extends[extends] tests/test_regression.py::TestBug::test_cached_extends[include] -xvs"
+5. **Iterate** until all tests pass.
+6. **Final Patch**: Run `cd /tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo && git diff` to output the final patch.
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- Do NOT refactor or change unrelated code.
+- Ensure ALL existing tests still pass.

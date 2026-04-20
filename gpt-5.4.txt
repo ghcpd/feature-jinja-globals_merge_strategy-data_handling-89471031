@@ -1,0 +1,1041 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `784caaf0-e6ef-491c-8e4b-4356021a79e9`  
+> - **Started:** 4/20/2026, 7:09:17 AM  
+> - **Duration:** 1m 10s  
+> - **Exported:** 4/20/2026, 7:10:28 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_8996438b.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 5s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_8996438b.txt.**
+
+/tmp/prompt_8996438b.txt
+
+<details>
+<summary>57 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: pallets/jinja
+7. - Local repo: /tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo  (read & edit files here)
+8. - Docker container: bugbash-1b7a8aec  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ## Template-specific globals stopped overriding environment globals after update
+12. 
+13. Hi,
+14. 
+15. I just updated Jinja2 to the latest dev version and something that used to work perfectly is now broken.
+16. 
+17. I have a setup where I define some default global variables on my Jinja environment, and then when loading certain templates I pass in template-specific globals that are supposed to override those defaults. For example, I have a global `title` variable set to a default value, and certain pages pass their own `title` when loading the template.
+18. 
+19. Before the update, the template-specific value would win — if I set `title` to "Welcome" on the environment and then loaded a template with `title` set to "About Us", the template would render with "About Us". Now it just ignores the template-level value and always uses the environment default.
+20. 
+21. This breaks my entire site because I rely on this override behavior for things like page titles, breadcrumbs, and per-page configuration. Every page now shows the same default values instead of the customized ones.
+22. 
+23. I'm seeing this with both templates that use `extends` and `include` — basically any template loaded through `get_template` with custom globals seems affected.
+24. 
+25. I'm not sure what changed — maybe something with how the variable lookup chain works? Or possibly a caching issue where the environment values are getting baked in too early? I tried clearing my bytecode cache but that didn't help.
+26. 
+27. Using Python 3.12 on Ubuntu 22.04. This worked fine on the previous stable release.
+28. 
+29. Would really appreciate a fix for this — it's a showstopper for deploying our site updates.
+30. 
+31. ## Setup (if needed)
+32. ```bash
+33. docker exec bugbash-1b7a8aec bash -c "cd /repo && pip install -e ."
+34. ```
+35. 
+36. ## Testing
+37. Files are bind-mounted — edits in /tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo are immediately visible
+38. in the container. No sync step is needed.
+39. ```bash
+40. docker exec bugbash-1b7a8aec bash -c "cd /repo && python3 -m pytest tests/test_regression.py::TestBug::test_cached_extends[extends] tests/test_regression.py::TestBug::test_cached_extends[include] -xvs"
+41. ```
+42. 
+43. ## Workflow
+44. 1. **Explore**: Read and explore the source code at /tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo.
+45.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+46. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+47. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo.
+48. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+49.    docker exec bugbash-1b7a8aec bash -c "cd /repo && python3 -m pytest tests/test_regression.py::TestBug::test_cached_extends[extends] tests/test_regression.py::TestBug::test_cached_extends[include] -xvs"
+50. 5. **Iterate** until all tests pass.
+51. 6. **Final Patch**: Run `cd /tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo && git diff` to output the final patch.
+52. 
+53. IMPORTANT:
+54. - Only modify files necessary to fix the bug.
+55. - Do NOT refactor or change unrelated code.
+56. - Ensure ALL existing tests still pass.
+57.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 16s</sub>
+
+### 💬 Copilot
+
+I’ve got the issue and I’m tracing the globals merge path in the loader/cache flow before patching anything. Next I’m checking the relevant environment/template code and the current failing behavior in the container.
+
+---
+
+<sub>⏱️ 16s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "get_template|globals|make_globals|overlay|cache",
+  "path": "/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src",
+  "output_mode": "content",
+  "glob": "**/*.py",
+  "-n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>6 lines</summary>
+
+```
+Output too large to read at once (42.1 KB). Saved to: /tmp/copilot-tool-output-1776668974162-21qzpk.txt
+Consider using tools like grep (for searching), head/tail (for viewing start/end), view with view_range (for specific sections), or jq (for JSON) to examine portions of the output.
+
+Preview (first 500 chars):
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/sandbox.py:244:        self.globals["range"] = safe_range
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/meta.py:30:            if action == "resolve" and param not in self.environment.globals:
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/__init__.py:10:from .bccache import
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 17s</sub>
+
+### ✅ `bash`
+
+**Run targeted regression tests**
+
+$ docker exec bugbash-1b7a8aec bash -lc 'cd /repo && python3 -m pytest tests/test_regression.py::TestBug::test_cached_extends[extends] tests/test_regression.py::TestBug::test_cached_extends[include] -xvs'
+
+<details>
+<summary>33 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-8.3.5, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: anyio-4.9.0, timeout-2.4.0
+collecting ... collected 2 items
+
+tests/test_regression.py::TestBug::test_cached_extends[extends] FAILED
+
+=================================== FAILURES ===================================
+_____________________ TestBug.test_cached_extends[extends] _____________________
+
+self = <test_regression.TestBug object at 0x7c9a60fd6a70>, op = 'extends'
+
+    @pytest.mark.parametrize("op", ["extends", "include"])
+    def test_cached_extends(self, op):
+        env = Environment(
+            loader=DictLoader(
+                {"base": "{{ x }} {{ y }}", "main": f"{{% {op} 'base' %}}"}
+            )
+        )
+        env.globals["x"] = "x"
+        env.globals["y"] = "y"
+    
+        # template globals overlay env globals
+        tmpl = env.get_template("main", globals={"x": "bar"})
+>       assert tmpl.render() == "bar y"
+E       AssertionError: assert 'x y' == 'bar y'
+E         
+E         - bar y
+E         + x y
+
+tests/test_regression.py:716: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_regression.py::TestBug::test_cached_extends[extends] - Asse...
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+============================== 1 failed in 0.12s ===============================
+<exited with exit code 1>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 16s</sub>
+
+### ✅ `bash`
+
+**Check worktree state**
+
+$ cd /tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo && git --no-pager status --short
+
+```
+?? final_prompt.txt
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 22s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "def get_template|def make_globals|template.globals|ChainMap|globals=",
+  "path": "/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2",
+  "output_mode": "content",
+  "glob": "**/*.py",
+  "-n": true,
+  "-C": 3,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>94 lines</summary>
+
+```
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/loaders.py-649-        self.package_name = package_name
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/loaders.py-650-
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/loaders.py-651-    @staticmethod
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/loaders.py:652:    def get_template_key(name: str) -> str:
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/loaders.py-653-        return "tmpl_" + sha1(name.encode("utf-8")).hexdigest()
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/loaders.py-654-
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/loaders.py-655-    @staticmethod
+--
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py-6-import typing
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py-7-import typing as t
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py-8-import weakref
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py:9:from collections import ChainMap
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py-10-from contextlib import aclosing
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py-11-from functools import lru_cache
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py-12-from functools import partial
+--
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py-357-        self.tests = DEFAULT_TESTS.copy()
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py-358-        self.globals = DEFAULT_NAMESPACE.copy()
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py-359-
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py:360:        # Globals merge strategy: "chain" uses ChainMap for layered lookups,
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py-361-        # "copy" creates a flat dict copy for simpler introspection.
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py-362-        self.globals_merge_mode: str = "chain"
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py-363-
+--
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py-979-            if template is not None and (
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py-980-                not self.auto_reload or template.is_up_to_date
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py-981-            ):
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py:982:                # template.globals is a ChainMap, modifying it will only
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py-983-                # affect the template, not the environment globals.
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py-984-                if globals:
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py:985:                    template.globals.update(globals)
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py-986-
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py-987-                return template
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py-988-
+--
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py-993-        return template
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py-994-
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py-995-    @internalcode
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py:996:    def get_template(
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py-997-        self,
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py-998-        name: t.Union[str, "Template"],
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py-999-        parent: str | None = None,
+--
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py-1122-        cls = template_class or self.template_class
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py-1123-        return cls.from_code(self, self.compile(source), gs, None)
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py-1124-
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py:1125:    def make_globals(
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py-1126-        self, d: t.MutableMapping[str, t.Any] | None
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py-1127-    ) -> t.MutableMapping[str, t.Any]:
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py-1128-        """Make the globals map for a template. Any given template
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py-1129-        globals overlay the environment :attr:`globals`.
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py-1130-
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py-1131-        When using ``"chain"`` merge mode (the default), returns a
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py:1132:        :class:`collections.ChainMap`. This allows any changes to a
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py-1133-        template's globals to only affect that template, while changes
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py-1134-        to the environment's globals are still reflected.
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py-1135-
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py-1136-        When using ``"copy"`` merge mode, returns a plain :class:`dict`
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py:1137:        that merges the environment globals with the template globals.
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py-1138-        This provides a flat snapshot that is simpler but does not reflect
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py-1139-        later changes to the environment's globals.
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py-1140-
+--
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py-1143-        :param d: Dict of template-specific globals.
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py-1144-
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py-1145-        .. versionchanged:: 3.0
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py:1146:            Use :class:`collections.ChainMap` to always prevent mutating
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py-1147-            environment globals.
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py-1148-        """
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py-1149-        if d is None:
+--
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py-1154-            merged.update(d)
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py-1155-            return merged
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py-1156-
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py:1157:        return ChainMap(self.globals, d)
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py-1158-
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py-1159-
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py-1160-class Template:
+--
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/debug.py-128-        return sys.exc_info()[2].tb_next  # type: ignore
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/debug.py-129-
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/debug.py-130-
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/debug.py:131:def get_template_locals(real_locals: t.Mapping[str, t.Any]) -> dict[str, t.Any]:
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/debug.py-132-    """Based on the runtime locals, get the context that would be
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/debug.py-133-    available at that point in the template.
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/debug.py-134-    """
+--
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/runtime.py-115-            if value is not missing:
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/runtime.py-116-                parent[key] = value
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/runtime.py-117-    return environment.context_class(
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/runtime.py:118:        environment, parent, template_name, blocks, globals=globals
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/runtime.py-119-    )
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/runtime.py-120-
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/runtime.py-121-
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 22s</sub>
+
+### ✅ `glob`
+
+**/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo**
+
+"src/jinja2/**/*.py" in /tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo
+
+<details>
+<summary>25 matches</summary>
+
+```
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/nativetypes.py
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/visitor.py
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/utils.py
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/async_utils.py
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/idtracking.py
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/optimizer.py
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/tests.py
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/defaults.py
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/lexer.py
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/runtime.py
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/_identifier.py
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/bccache.py
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/loaders.py
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/sandbox.py
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/meta.py
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/__init__.py
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/compiler.py
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/constants.py
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/parser.py
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/filters.py
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/nodes.py
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/ext.py
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/exceptions.py
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/debug.py
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 22s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/pyproject.toml.**
+
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/pyproject.toml (lines 1-220)
+
+<details>
+<summary>212 lines</summary>
+
+```
+1. [project]
+2. name = "Jinja2"
+3. version = "3.2.0.dev"
+4. description = "A very fast and expressive template engine."
+5. readme = "README.md"
+6. license = "BSD-3-Clause"
+7. license-files = ["LICENSE.txt"]
+8. maintainers = [{name = "Pallets", email = "contact@palletsprojects.com"}]
+9. classifiers = [
+10.     "Development Status :: 5 - Production/Stable",
+11.     "Environment :: Web Environment",
+12.     "Intended Audience :: Developers",
+13.     "Operating System :: OS Independent",
+14.     "Programming Language :: Python",
+15.     "Topic :: Internet :: WWW/HTTP :: Dynamic Content",
+16.     "Topic :: Text Processing :: Markup :: HTML",
+17.     "Typing :: Typed",
+18. ]
+19. requires-python = ">=3.10"
+20. dependencies = ["MarkupSafe>=3.0"]
+21. 
+22. [project.urls]
+23. Donate = "https://palletsprojects.com/donate"
+24. Documentation = "https://jinja.palletsprojects.com/"
+25. Changes = "https://jinja.palletsprojects.com/page/changes/"
+26. Source = "https://github.com/pallets/jinja/"
+27. Chat = "https://discord.gg/pallets"
+28. 
+29. [project.optional-dependencies]
+30. i18n = ["Babel>=2.17"]
+31. 
+32. [dependency-groups]
+33. dev = [
+34.     "ruff",
+35.     "tox",
+36.     "tox-uv",
+37. ]
+38. docs = [
+39.     "pallets-sphinx-themes",
+40.     "sphinx",
+41.     "sphinxcontrib-log-cabinet",
+42. ]
+43. docs-auto = [
+44.     "sphinx-autobuild",
+45. ]
+46. gha-update = [
+47.     "gha-update ; python_full_version >= '3.12'",
+48. ]
+49. pre-commit = [
+50.     "pre-commit",
+51.     "pre-commit-uv",
+52. ]
+53. tests = [
+54.     "pytest",
+55.     "pytest-timeout",
+56.     "trio"
+57. ]
+58. typing = [
+59.     "mypy",
+60.     "pyright",
+61.     "pytest",
+62. ]
+63. 
+64. [build-system]
+65. requires = ["flit_core<4"]
+66. build-backend = "flit_core.buildapi"
+67. 
+68. [tool.flit.module]
+69. name = "jinja2"
+70. 
+71. [tool.flit.sdist]
+72. include = [
+73.     "docs/",
+74.     "examples/",
+75.     "tests/",
+76.     "CHANGES.rst",
+77.     "uv.lock"
+78. ]
+79. exclude = [
+80.     "docs/_build/",
+81. ]
+82. 
+83. [tool.uv]
+84. default-groups = ["dev", "pre-commit", "tests", "typing"]
+85. 
+86. [tool.pytest.ini_options]
+87. testpaths = ["tests"]
+88. filterwarnings = [
+89.     "error",
+90. ]
+91. 
+92. [tool.coverage.run]
+93. branch = true
+94. source = ["jinja2", "tests"]
+95. 
+96. [tool.coverage.paths]
+97. source = ["src", "*/site-packages"]
+98. 
+99. [tool.coverage.report]
+100. exclude_also = [
+101.     "if t.TYPE_CHECKING",
+102.     "raise NotImplementedError",
+103.     ": \\.{3}",
+104. ]
+105. 
+106. [tool.mypy]
+107. python_version = "3.10"
+108. files = ["src"]
+109. show_error_codes = true
+110. pretty = true
+111. strict = true
+112. 
+113. [tool.pyright]
+114. pythonVersion = "3.10"
+115. include = ["src"]
+116. typeCheckingMode = "standard"
+117. 
+118. [tool.ruff]
+119. src = ["src"]
+120. fix = true
+121. show-fixes = true
+122. output-format = "full"
+123. 
+124. [tool.ruff.lint]
+125. select = [
+126.     "B",  # flake8-bugbear
+127.     "E",  # pycodestyle error
+128.     "F",  # pyflakes
+129.     "I",  # isort
+130.     "UP",  # pyupgrade
+131.     "W",  # pycodestyle warning
+132. ]
+133. ignore = [
+134.     "UP038",  # keep isinstance tuple
+135. ]
+136. 
+137. [tool.ruff.lint.isort]
+138. force-single-line = true
+139. order-by-type = false
+140. 
+141. [tool.gha-update]
+142. tag-only = [
+143.     "slsa-framework/slsa-github-generator",
+144. ]
+145. 
+146. [tool.tox]
+147. env_list = [
+148.     "py3.13", "py3.12", "py3.11", "py3.10",
+149.     "pypy3.11",
+150.     "style",
+151.     "typing",
+152.     "docs",
+153. ]
+154. 
+155. [tool.tox.env_run_base]
+156. description = "pytest on latest dependency versions"
+157. runner = "uv-venv-lock-runner"
+158. package = "wheel"
+159. wheel_build_env = ".pkg"
+160. constrain_package_deps = true
+161. use_frozen_constraints = true
+162. dependency_groups = ["tests"]
+163. commands = [[
+164.     "pytest", "-v", "--tb=short", "--basetemp={env_tmp_dir}",
+165.     {replace = "posargs", default = [], extend = true},
+166. ]]
+167. 
+168. [tool.tox.env.style]
+169. description = "run all pre-commit hooks on all files"
+170. dependency_groups = ["pre-commit"]
+171. skip_install = true
+172. commands = [["pre-commit", "run", "--all-files"]]
+173. 
+174. [tool.tox.env.typing]
+175. description = "run static type checkers"
+176. dependency_groups = ["typing"]
+177. commands = [
+178.     ["mypy"],
+179. ]
+180. 
+181. [tool.tox.env.docs]
+182. description = "build docs"
+183. dependency_groups = ["docs"]
+184. commands = [["sphinx-build", "-E", "-W", "-b", "dirhtml", "docs", "docs/_build/dirhtml"]]
+185. 
+186. [tool.tox.env.docs-auto]
+187. description = "continuously rebuild docs and start a local server"
+188. dependency_groups = ["docs", "docs-auto"]
+189. commands = [["sphinx-autobuild", "-W", "-b", "dirhtml", "--watch", "src", "docs", "docs/_build/dirhtml"]]
+190. 
+191. [tool.tox.env.update-actions]
+192. description = "update GitHub Actions pins"
+193. labels = ["update"]
+194. dependency_groups = ["gha-update"]
+195. skip_install = true
+196. commands = [["gha-update"]]
+197. 
+198. [tool.tox.env.update-pre_commit]
+199. description = "update pre-commit pins"
+200. labels = ["update"]
+201. dependency_groups = ["pre-commit"]
+202. skip_install = true
+203. commands = [["pre-commit", "autoupdate", "--freeze", "-j4"]]
+204. 
+205. [tool.tox.env.update-requirements]
+206. description = "update uv lock"
+207. labels = ["update"]
+208. dependency_groups = []
+209. no_default_groups = true
+210. skip_install = true
+211. commands = [["uv", "lock", {replace = "posargs", default = ["-U"], extend = true}]]
+212.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 32s</sub>
+
+### 💬 Copilot
+
+I found the likely regression: the new `ChainMap` layering is backwards, so environment globals are taking precedence over template-specific ones. I’m reading the surrounding code to make the smallest fix and keep cached template behavior intact.
+
+---
+
+<sub>⏱️ 32s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py.**
+
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py (lines 340-380)
+
+<details>
+<summary>41 lines</summary>
+
+```
+340.         self.comment_start_string = comment_start_string
+341.         self.comment_end_string = comment_end_string
+342.         self.line_statement_prefix = line_statement_prefix
+343.         self.line_comment_prefix = line_comment_prefix
+344.         self.trim_blocks = trim_blocks
+345.         self.lstrip_blocks = lstrip_blocks
+346.         self.newline_sequence = newline_sequence
+347.         self.keep_trailing_newline = keep_trailing_newline
+348. 
+349.         # runtime information
+350.         self.undefined: type[Undefined] = undefined
+351.         self.optimized = optimized
+352.         self.finalize = finalize
+353.         self.autoescape = autoescape
+354. 
+355.         # defaults
+356.         self.filters = DEFAULT_FILTERS.copy()
+357.         self.tests = DEFAULT_TESTS.copy()
+358.         self.globals = DEFAULT_NAMESPACE.copy()
+359. 
+360.         # Globals merge strategy: "chain" uses ChainMap for layered lookups,
+361.         # "copy" creates a flat dict copy for simpler introspection.
+362.         self.globals_merge_mode: str = "chain"
+363. 
+364.         # set the loader provided
+365.         self.loader = loader
+366.         self.cache = create_cache(cache_size)
+367.         self.bytecode_cache = bytecode_cache
+368.         self.auto_reload = auto_reload
+369. 
+370.         # configurable policies
+371.         self.policies = DEFAULT_POLICIES.copy()
+372. 
+373.         # load extensions
+374.         self.extensions = load_extensions(self, extensions)
+375. 
+376.         self.is_async = enable_async
+377. 
+378.         # Render depth tracking to guard against infinite recursion
+379.         # from circular template includes or deeply nested renders.
+380.         self.max_render_depth: int | None = 128
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 32s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py.**
+
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py (lines 968-1018)
+
+<details>
+<summary>51 lines</summary>
+
+```
+968.         return template
+969. 
+970.     @internalcode
+971.     def _load_template(
+972.         self, name: str, globals: t.MutableMapping[str, t.Any] | None
+973.     ) -> "Template":
+974.         if self.loader is None:
+975.             raise TypeError("no loader for this environment specified")
+976.         cache_key = (weakref.ref(self.loader), name)
+977.         if self.cache is not None:
+978.             template = self.cache.get(cache_key)
+979.             if template is not None and (
+980.                 not self.auto_reload or template.is_up_to_date
+981.             ):
+982.                 # template.globals is a ChainMap, modifying it will only
+983.                 # affect the template, not the environment globals.
+984.                 if globals:
+985.                     template.globals.update(globals)
+986. 
+987.                 return template
+988. 
+989.         template = self.loader.load(self, name, self.make_globals(globals))
+990. 
+991.         if self.cache is not None:
+992.             self.cache[cache_key] = template
+993.         return template
+994. 
+995.     @internalcode
+996.     def get_template(
+997.         self,
+998.         name: t.Union[str, "Template"],
+999.         parent: str | None = None,
+1000.         globals: t.MutableMapping[str, t.Any] | None = None,
+1001.     ) -> "Template":
+1002.         """Load a template by name with :attr:`loader` and return a
+1003.         :class:`Template`. If the template does not exist a
+1004.         :exc:`TemplateNotFound` exception is raised.
+1005. 
+1006.         :param name: Name of the template to load. When loading
+1007.             templates from the filesystem, "/" is used as the path
+1008.             separator, even on Windows.
+1009.         :param parent: The name of the parent template importing this
+1010.             template. :meth:`join_path` can be used to implement name
+1011.             transformations with this.
+1012.         :param globals: Extend the environment :attr:`globals` with
+1013.             these extra variables available for all renders of this
+1014.             template. If the template has already been loaded and
+1015.             cached, its globals are updated with any new items.
+1016. 
+1017.         .. versionchanged:: 3.0
+1018.             If a template is loaded from cache, ``globals`` will update
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 32s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py.**
+
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py (lines 1125-1165)
+
+<details>
+<summary>41 lines</summary>
+
+```
+1125.     def make_globals(
+1126.         self, d: t.MutableMapping[str, t.Any] | None
+1127.     ) -> t.MutableMapping[str, t.Any]:
+1128.         """Make the globals map for a template. Any given template
+1129.         globals overlay the environment :attr:`globals`.
+1130. 
+1131.         When using ``"chain"`` merge mode (the default), returns a
+1132.         :class:`collections.ChainMap`. This allows any changes to a
+1133.         template's globals to only affect that template, while changes
+1134.         to the environment's globals are still reflected.
+1135. 
+1136.         When using ``"copy"`` merge mode, returns a plain :class:`dict`
+1137.         that merges the environment globals with the template globals.
+1138.         This provides a flat snapshot that is simpler but does not reflect
+1139.         later changes to the environment's globals.
+1140. 
+1141.         However, avoid modifying any globals after a template is loaded.
+1142. 
+1143.         :param d: Dict of template-specific globals.
+1144. 
+1145.         .. versionchanged:: 3.0
+1146.             Use :class:`collections.ChainMap` to always prevent mutating
+1147.             environment globals.
+1148.         """
+1149.         if d is None:
+1150.             d = {}
+1151. 
+1152.         if self.globals_merge_mode == "copy":
+1153.             merged = dict(self.globals)
+1154.             merged.update(d)
+1155.             return merged
+1156. 
+1157.         return ChainMap(self.globals, d)
+1158. 
+1159. 
+1160. class Template:
+1161.     """A compiled template that can be rendered.
+1162. 
+1163.     Use the methods on :class:`Environment` to create or load templates.
+1164.     The environment is used to configure how templates are compiled and
+1165.     behave.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 32s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/runtime.py.**
+
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/runtime.py (lines 95-130)
+
+<details>
+<summary>36 lines</summary>
+
+```
+95.     template_name: str | None,
+96.     blocks: dict[str, t.Callable[["Context"], t.Iterator[str]]],
+97.     vars: dict[str, t.Any] | None = None,
+98.     shared: bool = False,
+99.     globals: t.MutableMapping[str, t.Any] | None = None,
+100.     locals: t.Mapping[str, t.Any] | None = None,
+101. ) -> "Context":
+102.     """Internal helper for context creation."""
+103.     if vars is None:
+104.         vars = {}
+105.     if shared:
+106.         parent = vars
+107.     else:
+108.         parent = dict(globals or (), **vars)
+109.     if locals:
+110.         # if the parent is shared a copy should be created because
+111.         # we don't want to modify the dict passed
+112.         if shared:
+113.             parent = dict(parent)
+114.         for key, value in locals.items():
+115.             if value is not missing:
+116.                 parent[key] = value
+117.     return environment.context_class(
+118.         environment, parent, template_name, blocks, globals=globals
+119.     )
+120. 
+121. 
+122. class TemplateReference:
+123.     """The `self` in templates."""
+124. 
+125.     def __init__(self, context: "Context") -> None:
+126.         self.__context = context
+127. 
+128.     def __getitem__(self, name: str) -> t.Any:
+129.         blocks = self.__context.blocks[name]
+130.         return BlockReference(name, self.__context, blocks, 0)
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 45s</sub>
+
+### ✅ `apply_patch`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+"*** Begin Patch\n*** Update File: /tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py\n@@\n-        return ChainMap(self.globals, d)\n+        return ChainMap(d, self.globals)\n*** End Patch\n"
+```
+
+</details>
+
+```
+Modified 1 file(s): /tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo/src/jinja2/environment.py
+```
+
+
+---
+
+<sub>⏱️ 53s</sub>
+
+### 💬 Copilot
+
+The fix is in place. I flipped the globals layering so template-level values sit on top of environment globals again, which should also stop cached template updates from mutating the environment defaults.
+
+---
+
+<sub>⏱️ 54s</sub>
+
+### ✅ `bash`
+
+**Run targeted regression tests**
+
+$ docker exec bugbash-1b7a8aec bash -lc 'cd /repo && python3 -m pytest tests/test_regression.py::TestBug::test_cached_extends[extends] tests/test_regression.py::TestBug::test_cached_extends[include] -xvs'
+
+<details>
+<summary>11 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-8.3.5, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: anyio-4.9.0, timeout-2.4.0
+collecting ... collected 2 items
+
+tests/test_regression.py::TestBug::test_cached_extends[extends] PASSED
+tests/test_regression.py::TestBug::test_cached_extends[include] PASSED
+
+============================== 2 passed in 0.03s ===============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 57s</sub>
+
+### ✅ `bash`
+
+**Run full test suite**
+
+$ docker exec bugbash-1b7a8aec bash -lc 'cd /repo && python3 -m pytest -q'
+
+<details>
+<summary>15 lines</summary>
+
+```
+........................................................................ [  7%]
+........................................................................ [ 15%]
+........................................................................ [ 23%]
+........................................................................ [ 31%]
+........................................................................ [ 39%]
+........................................................................ [ 47%]
+........................................................................ [ 55%]
+........................................................................ [ 63%]
+........................................................................ [ 71%]
+........................................................................ [ 79%]
+........................................................................ [ 86%]
+........................................................................ [ 94%]
+...............................................                          [100%]
+911 passed in 2.91s
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 4s</sub>
+
+### ✅ `bash`
+
+**Show final diff**
+
+$ cd /tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo && git --no-pager diff
+
+<details>
+<summary>11 lines</summary>
+
+```diff
+diff --git a/src/jinja2/environment.py b/src/jinja2/environment.py
+index 04756d3..eaeaf9e 100644
+--- a/src/jinja2/environment.py
++++ b/src/jinja2/environment.py
+@@ -1154,7 +1154,7 @@ class Environment:
+             merged.update(d)
+             return merged
+ 
+-        return ChainMap(self.globals, d)
++        return ChainMap(d, self.globals)
+ 
+ 
+ class Template:
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 4s</sub>
+
+### ✅ `bash`
+
+**Check final worktree**
+
+$ cd /tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_gpt-5.4_kakip3pu/repo && git --no-pager status --short
+
+```
+M src/jinja2/environment.py
+?? final_prompt.txt
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 1m 10s</sub>
+
+### 💬 Copilot
+
+Fixed the globals precedence regression in `src/jinja2/environment.py` by reversing the `ChainMap` order to `ChainMap(d, self.globals)`. That restores the intended behavior where template-specific globals override environment globals, including for cached templates used through `extends` and `include`.
+
+**Patch**
+```diff
+diff --git a/src/jinja2/environment.py b/src/jinja2/environment.py
+index 04756d3..eaeaf9e 100644
+--- a/src/jinja2/environment.py
++++ b/src/jinja2/environment.py
+@@ -1154,7 +1154,7 @@ class Environment:
+             merged.update(d)
+             return merged
+ 
+-        return ChainMap(self.globals, d)
++        return ChainMap(d, self.globals)
+```
+
+The targeted regression cases pass, and the full test suite passes (`911 passed`).
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
