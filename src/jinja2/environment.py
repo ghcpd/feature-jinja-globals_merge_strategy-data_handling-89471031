@@ -1154,7 +1154,7 @@ class Environment:
             merged.update(d)
             return merged
 
-        return ChainMap(self.globals, d)
+        return ChainMap(d, self.globals)
 
 
 class Template:

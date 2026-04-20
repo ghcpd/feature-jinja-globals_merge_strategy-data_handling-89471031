@@ -1,0 +1,501 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `306de2a8-b58c-4cb4-a142-bd8685dbf5f5`  
+> - **Started:** 4/20/2026, 7:09:17 AM  
+> - **Duration:** 1m 3s  
+> - **Exported:** 4/20/2026, 7:10:21 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_cc8bcf7d.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 6s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_cc8bcf7d.txt.**
+
+/tmp/prompt_cc8bcf7d.txt
+
+<details>
+<summary>57 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: pallets/jinja
+7. - Local repo: /tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo  (read & edit files here)
+8. - Docker container: bugbash-ce78f6ff  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ## Template-specific globals stopped overriding environment globals after update
+12. 
+13. Hi,
+14. 
+15. I just updated Jinja2 to the latest dev version and something that used to work perfectly is now broken.
+16. 
+17. I have a setup where I define some default global variables on my Jinja environment, and then when loading certain templates I pass in template-specific globals that are supposed to override those defaults. For example, I have a global `title` variable set to a default value, and certain pages pass their own `title` when loading the template.
+18. 
+19. Before the update, the template-specific value would win — if I set `title` to "Welcome" on the environment and then loaded a template with `title` set to "About Us", the template would render with "About Us". Now it just ignores the template-level value and always uses the environment default.
+20. 
+21. This breaks my entire site because I rely on this override behavior for things like page titles, breadcrumbs, and per-page configuration. Every page now shows the same default values instead of the customized ones.
+22. 
+23. I'm seeing this with both templates that use `extends` and `include` — basically any template loaded through `get_template` with custom globals seems affected.
+24. 
+25. I'm not sure what changed — maybe something with how the variable lookup chain works? Or possibly a caching issue where the environment values are getting baked in too early? I tried clearing my bytecode cache but that didn't help.
+26. 
+27. Using Python 3.12 on Ubuntu 22.04. This worked fine on the previous stable release.
+28. 
+29. Would really appreciate a fix for this — it's a showstopper for deploying our site updates.
+30. 
+31. ## Setup (if needed)
+32. ```bash
+33. docker exec bugbash-ce78f6ff bash -c "cd /repo && pip install -e ."
+34. ```
+35. 
+36. ## Testing
+37. Files are bind-mounted — edits in /tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo are immediately visible
+38. in the container. No sync step is needed.
+39. ```bash
+40. docker exec bugbash-ce78f6ff bash -c "cd /repo && python3 -m pytest tests/test_regression.py::TestBug::test_cached_extends[extends] tests/test_regression.py::TestBug::test_cached_extends[include] -xvs"
+41. ```
+42. 
+43. ## Workflow
+44. 1. **Explore**: Read and explore the source code at /tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo.
+45.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+46. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+47. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo.
+48. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+49.    docker exec bugbash-ce78f6ff bash -c "cd /repo && python3 -m pytest tests/test_regression.py::TestBug::test_cached_extends[extends] tests/test_regression.py::TestBug::test_cached_extends[include] -xvs"
+50. 5. **Iterate** until all tests pass.
+51. 6. **Final Patch**: Run `cd /tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo && git diff` to output the final patch.
+52. 
+53. IMPORTANT:
+54. - Only modify files necessary to fix the bug.
+55. - Do NOT refactor or change unrelated code.
+56. - Ensure ALL existing tests still pass.
+57.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 10s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src.**
+
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src
+
+```
+jinja2
+```
+
+
+---
+
+<sub>⏱️ 15s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2.**
+
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2
+
+<details>
+<summary>26 lines</summary>
+
+```
+__init__.py
+_identifier.py
+async_utils.py
+bccache.py
+compiler.py
+constants.py
+debug.py
+defaults.py
+environment.py
+exceptions.py
+ext.py
+filters.py
+idtracking.py
+lexer.py
+loaders.py
+meta.py
+nativetypes.py
+nodes.py
+optimizer.py
+parser.py
+py.typed
+runtime.py
+sandbox.py
+tests.py
+utils.py
+visitor.py
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 21s</sub>
+
+### ✅ `grep`
+
+**/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py**
+
+"globals" (/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py)
+
+<details>
+<summary>61 matches</summary>
+
+```
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py:142:    assert getattr(environment, "globals_merge_mode", "chain") in {
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py:145:    }, "'globals_merge_mode' must be one of 'chain' or 'copy'."
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py:152:    globals and others.  Instances of this class may be modified if
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py:358:        self.globals = DEFAULT_NAMESPACE.copy()
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py:362:        self.globals_merge_mode: str = "chain"
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py:425:        globals_merge_mode: str = missing,
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py:972:        self, name: str, globals: t.MutableMapping[str, t.Any] | None
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py:982:                # template.globals is a ChainMap, modifying it will only
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py:983:                # affect the template, not the environment globals.
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py:984:                if globals:
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py:985:                    template.globals.update(globals)
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py:989:        template = self.loader.load(self, name, self.make_globals(globals))
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py:1000:        globals: t.MutableMapping[str, t.Any] | None = None,
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py:1012:        :param globals: Extend the environment :attr:`globals` with
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py:1015:            cached, its globals are updated with any new items.
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py:1018:            If a template is loaded from cache, ``globals`` will update
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py:1019:            the template's globals instead of ignoring the new values.
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py:1030:        return self._load_template(name, globals)
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py:1037:        globals: t.MutableMapping[str, t.Any] | None = None,
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py:1047:        :param globals: Extend the environment :attr:`globals` with
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py:1050:            cached, its globals are updated with any new items.
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py:1053:            If a template is loaded from cache, ``globals`` will update
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py:1054:            the template's globals instead of ignoring the new values.
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py:1081:                return self._load_template(name, globals)
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py:1091:        globals: t.MutableMapping[str, t.Any] | None = None,
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py:1099:            return self.get_template(template_name_or_list, parent, globals)
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py:1102:        return self.select_template(template_name_or_list, parent, globals)
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py:1107:        globals: t.MutableMapping[str, t.Any] | None = None,
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py:1114:        :param globals: Extend the environment :attr:`globals` with
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py:1117:            cached, its globals are updated with any new items.
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py:1121:        gs = self.make_globals(globals)
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py:1125:    def make_globals(
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py:1128:        """Make the globals map for a template. Any given template
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py:1129:        globals overlay the environment :attr:`globals`.
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py:1133:        template's globals to only affect that template, while changes
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py:1134:        to the environment's globals are still reflected.
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py:1137:        that merges the environment globals with the template globals.
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py:1139:        later changes to the environment's globals.
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py:1141:        However, avoid modifying any globals after a template is loaded.
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py:1143:        :param d: Dict of template-specific globals.
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py:1147:            environment globals.
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py:1152:        if self.globals_merge_mode == "copy":
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py:1153:            merged = dict(self.globals)
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py:1157:        return ChainMap(self.globals, d)
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py:1182:    globals: t.MutableMapping[str, t.Any]
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py:1245:        globals: t.MutableMapping[str, t.Any],
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py:1248:        """Creates a template object from compiled code and the globals.  This
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py:1253:        rv = cls._from_namespace(environment, namespace, globals)
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py:1262:        globals: t.MutableMapping[str, t.Any],
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py:1269:        return cls._from_namespace(environment, module_dict, globals)
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py:1276:        globals: t.MutableMapping[str, t.Any],
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py:1280:        t.globals = globals
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py:1425:        provided will be passed to the template.  Per default the globals
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py:1427:        is passed as is to the context without adding the globals.
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py:1432:            self.environment, self.name, self.blocks, vars, shared, self.globals, locals
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py:1472:        template's globals by default, but they can only be accessed via
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py:1475:        If there are new globals, we need to create a new module because
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py:1477:        to globals from the current context. This new module is not
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py:1479:        should have access to only the current template's globals.
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py:1485:            keys = ctx.globals_keys - self.globals.keys()
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py:1499:            keys = ctx.globals_keys - self.globals.keys()
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 27s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py.**
+
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py (lines 960-1000)
+
+<details>
+<summary>41 lines</summary>
+
+```
+960.         relative to the loader root so this method returns the `template`
+961.         parameter unchanged, but if the paths should be relative to the
+962.         parent template, this function can be used to calculate the real
+963.         template name.
+964. 
+965.         Subclasses may override this method and implement template path
+966.         joining here.
+967.         """
+968.         return template
+969. 
+970.     @internalcode
+971.     def _load_template(
+972.         self, name: str, globals: t.MutableMapping[str, t.Any] | None
+973.     ) -> "Template":
+974.         if self.loader is None:
+975.             raise TypeError("no loader for this environment specified")
+976.         cache_key = (weakref.ref(self.loader), name)
+977.         if self.cache is not None:
+978.             template = self.cache.get(cache_key)
+979.             if template is not None and (
+980.                 not self.auto_reload or template.is_up_to_date
+981.             ):
+982.                 # template.globals is a ChainMap, modifying it will only
+983.                 # affect the template, not the environment globals.
+984.                 if globals:
+985.                     template.globals.update(globals)
+986. 
+987.                 return template
+988. 
+989.         template = self.loader.load(self, name, self.make_globals(globals))
+990. 
+991.         if self.cache is not None:
+992.             self.cache[cache_key] = template
+993.         return template
+994. 
+995.     @internalcode
+996.     def get_template(
+997.         self,
+998.         name: t.Union[str, "Template"],
+999.         parent: str | None = None,
+1000.         globals: t.MutableMapping[str, t.Any] | None = None,
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 27s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py.**
+
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py (lines 1125-1165)
+
+<details>
+<summary>41 lines</summary>
+
+```
+1125.     def make_globals(
+1126.         self, d: t.MutableMapping[str, t.Any] | None
+1127.     ) -> t.MutableMapping[str, t.Any]:
+1128.         """Make the globals map for a template. Any given template
+1129.         globals overlay the environment :attr:`globals`.
+1130. 
+1131.         When using ``"chain"`` merge mode (the default), returns a
+1132.         :class:`collections.ChainMap`. This allows any changes to a
+1133.         template's globals to only affect that template, while changes
+1134.         to the environment's globals are still reflected.
+1135. 
+1136.         When using ``"copy"`` merge mode, returns a plain :class:`dict`
+1137.         that merges the environment globals with the template globals.
+1138.         This provides a flat snapshot that is simpler but does not reflect
+1139.         later changes to the environment's globals.
+1140. 
+1141.         However, avoid modifying any globals after a template is loaded.
+1142. 
+1143.         :param d: Dict of template-specific globals.
+1144. 
+1145.         .. versionchanged:: 3.0
+1146.             Use :class:`collections.ChainMap` to always prevent mutating
+1147.             environment globals.
+1148.         """
+1149.         if d is None:
+1150.             d = {}
+1151. 
+1152.         if self.globals_merge_mode == "copy":
+1153.             merged = dict(self.globals)
+1154.             merged.update(d)
+1155.             return merged
+1156. 
+1157.         return ChainMap(self.globals, d)
+1158. 
+1159. 
+1160. class Template:
+1161.     """A compiled template that can be rendered.
+1162. 
+1163.     Use the methods on :class:`Environment` to create or load templates.
+1164.     The environment is used to configure how templates are compiled and
+1165.     behave.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 35s</sub>
+
+### 💬 Copilot
+
+Found the bug! In `make_globals`, the `ChainMap` arguments are in the wrong order. `ChainMap(self.globals, d)` gives environment globals priority over template-specific globals `d`. It should be `ChainMap(d, self.globals)`.
+
+---
+
+<sub>⏱️ 35s</sub>
+
+### ✅ `edit`
+
+**edit the file at /tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py.**
+
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py
+
+```
+File /tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo/src/jinja2/environment.py updated with changes.
+```
+
+
+---
+
+<sub>⏱️ 42s</sub>
+
+### ✅ `bash`
+
+**Run target tests**
+
+$ docker exec bugbash-ce78f6ff bash -c "cd /repo && python3 -m pytest tests/test_regression.py::TestBug::test_cached_extends[extends] tests/test_regression.py::TestBug::test_cached_extends[include] -xvs 2>&1"
+
+<details>
+<summary>11 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-8.3.5, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: anyio-4.9.0, timeout-2.4.0
+collecting ... collected 2 items
+
+tests/test_regression.py::TestBug::test_cached_extends[extends] PASSED
+tests/test_regression.py::TestBug::test_cached_extends[include] PASSED
+
+============================== 2 passed in 0.09s ===============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 46s</sub>
+
+### 💬 Copilot
+
+Both tests pass. Let me also run the full test suite to ensure nothing is broken:
+
+---
+
+<sub>⏱️ 50s</sub>
+
+### ✅ `bash`
+
+**Run full test suite**
+
+$ docker exec bugbash-ce78f6ff bash -c "cd /repo && python3 -m pytest --timeout=60 -q 2>&1 | tail -20"
+
+<details>
+<summary>15 lines</summary>
+
+```
+........................................................................ [  7%]
+........................................................................ [ 15%]
+........................................................................ [ 23%]
+........................................................................ [ 31%]
+........................................................................ [ 39%]
+........................................................................ [ 47%]
+........................................................................ [ 55%]
+........................................................................ [ 63%]
+........................................................................ [ 71%]
+........................................................................ [ 79%]
+........................................................................ [ 86%]
+........................................................................ [ 94%]
+...............................................                          [100%]
+911 passed in 2.91s
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 56s</sub>
+
+### 💬 Copilot
+
+All 911 tests pass. Here's the final patch:
+
+---
+
+<sub>⏱️ 57s</sub>
+
+### ✅ `bash`
+
+**Show final patch**
+
+$ cd /tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_claude-sonnet-4.6_9u0s6ber/repo && git diff
+
+<details>
+<summary>11 lines</summary>
+
+```diff
+diff --git a/src/jinja2/environment.py b/src/jinja2/environment.py
+index 04756d3..eaeaf9e 100644
+--- a/src/jinja2/environment.py
++++ b/src/jinja2/environment.py
+@@ -1154,7 +1154,7 @@ class Environment:
+             merged.update(d)
+             return merged
+ 
+-        return ChainMap(self.globals, d)
++        return ChainMap(d, self.globals)
+ 
+ 
+ class Template:
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 3s</sub>
+
+### 💬 Copilot
+
+**Root cause:** In `make_globals`, `ChainMap(self.globals, d)` was created with environment globals first, making them take priority over template-specific globals `d`. `ChainMap` resolves lookups left-to-right, so the environment globals were overriding the template-specific ones instead of the other way around. The fix simply swaps the order to `ChainMap(d, self.globals)`.
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
