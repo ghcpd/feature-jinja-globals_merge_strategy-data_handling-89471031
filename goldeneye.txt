@@ -1,0 +1,1098 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `333c97b9-1689-4334-b3df-619a065b1afe`  
+> - **Started:** 4/20/2026, 7:09:17 AM  
+> - **Duration:** 1m 18s  
+> - **Exported:** 4/20/2026, 7:10:36 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_48858f5e.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 6s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_48858f5e.txt.**
+
+/tmp/prompt_48858f5e.txt
+
+<details>
+<summary>57 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: pallets/jinja
+7. - Local repo: /tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo  (read & edit files here)
+8. - Docker container: bugbash-b10095e7  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ## Template-specific globals stopped overriding environment globals after update
+12. 
+13. Hi,
+14. 
+15. I just updated Jinja2 to the latest dev version and something that used to work perfectly is now broken.
+16. 
+17. I have a setup where I define some default global variables on my Jinja environment, and then when loading certain templates I pass in template-specific globals that are supposed to override those defaults. For example, I have a global `title` variable set to a default value, and certain pages pass their own `title` when loading the template.
+18. 
+19. Before the update, the template-specific value would win — if I set `title` to "Welcome" on the environment and then loaded a template with `title` set to "About Us", the template would render with "About Us". Now it just ignores the template-level value and always uses the environment default.
+20. 
+21. This breaks my entire site because I rely on this override behavior for things like page titles, breadcrumbs, and per-page configuration. Every page now shows the same default values instead of the customized ones.
+22. 
+23. I'm seeing this with both templates that use `extends` and `include` — basically any template loaded through `get_template` with custom globals seems affected.
+24. 
+25. I'm not sure what changed — maybe something with how the variable lookup chain works? Or possibly a caching issue where the environment values are getting baked in too early? I tried clearing my bytecode cache but that didn't help.
+26. 
+27. Using Python 3.12 on Ubuntu 22.04. This worked fine on the previous stable release.
+28. 
+29. Would really appreciate a fix for this — it's a showstopper for deploying our site updates.
+30. 
+31. ## Setup (if needed)
+32. ```bash
+33. docker exec bugbash-b10095e7 bash -c "cd /repo && pip install -e ."
+34. ```
+35. 
+36. ## Testing
+37. Files are bind-mounted — edits in /tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo are immediately visible
+38. in the container. No sync step is needed.
+39. ```bash
+40. docker exec bugbash-b10095e7 bash -c "cd /repo && python3 -m pytest tests/test_regression.py::TestBug::test_cached_extends[extends] tests/test_regression.py::TestBug::test_cached_extends[include] -xvs"
+41. ```
+42. 
+43. ## Workflow
+44. 1. **Explore**: Read and explore the source code at /tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo.
+45.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+46. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+47. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo.
+48. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+49.    docker exec bugbash-b10095e7 bash -c "cd /repo && python3 -m pytest tests/test_regression.py::TestBug::test_cached_extends[extends] tests/test_regression.py::TestBug::test_cached_extends[include] -xvs"
+50. 5. **Iterate** until all tests pass.
+51. 6. **Final Patch**: Run `cd /tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo && git diff` to output the final patch.
+52. 
+53. IMPORTANT:
+54. - Only modify files necessary to fix the bug.
+55. - Do NOT refactor or change unrelated code.
+56. - Ensure ALL existing tests still pass.
+57.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 21s</sub>
+
+### 💬 Copilot
+
+I’ve got the regression narrowed to the template loading path and am reproducing it in the container now.
+
+---
+
+<sub>⏱️ 21s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "get_template\\(|from_string\\(|globals",
+  "path": "/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src",
+  "output_mode": "content",
+  "glob": "*.py",
+  "n": true,
+  "head_limit": 250
+}
+```
+
+</details>
+
+<details>
+<summary>94 lines</summary>
+
+```
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/loaders.py:        globals: t.MutableMapping[str, t.Any] | None = None,
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/loaders.py:        if globals is None:
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/loaders.py:            globals = {}
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/loaders.py:            environment, code, globals, uptodate
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/loaders.py:        globals: t.MutableMapping[str, t.Any] | None = None,
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/loaders.py:            return loader.load(environment, local_name, globals)
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/loaders.py:        globals: t.MutableMapping[str, t.Any] | None = None,
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/loaders.py:                return loader.load(environment, name, globals)
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/loaders.py:        globals: t.MutableMapping[str, t.Any] | None = None,
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/loaders.py:        if globals is None:
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/loaders.py:            globals = {}
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/loaders.py:            environment, mod.__dict__, globals
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:    assert getattr(environment, "globals_merge_mode", "chain") in {
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:    }, "'globals_merge_mode' must be one of 'chain' or 'copy'."
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:    globals and others.  Instances of this class may be modified if
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:        self.globals = DEFAULT_NAMESPACE.copy()
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:        self.globals_merge_mode: str = "chain"
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:        globals_merge_mode: str = missing,
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:        template = self.from_string(nodes.Template(body, lineno=1))
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:        self, name: str, globals: t.MutableMapping[str, t.Any] | None
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:                # template.globals is a ChainMap, modifying it will only
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:                # affect the template, not the environment globals.
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:                if globals:
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:                    template.globals.update(globals)
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:        template = self.loader.load(self, name, self.make_globals(globals))
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:    def get_template(
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:        globals: t.MutableMapping[str, t.Any] | None = None,
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:        :param globals: Extend the environment :attr:`globals` with
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:            cached, its globals are updated with any new items.
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:            If a template is loaded from cache, ``globals`` will update
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:            the template's globals instead of ignoring the new values.
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:        return self._load_template(name, globals)
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:        globals: t.MutableMapping[str, t.Any] | None = None,
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:        :param globals: Extend the environment :attr:`globals` with
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:            cached, its globals are updated with any new items.
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:            If a template is loaded from cache, ``globals`` will update
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:            the template's globals instead of ignoring the new values.
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:                return self._load_template(name, globals)
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:        globals: t.MutableMapping[str, t.Any] | None = None,
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:            return self.get_template(template_name_or_list, parent, globals)
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:        return self.select_template(template_name_or_list, parent, globals)
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:    def from_string(
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:        globals: t.MutableMapping[str, t.Any] | None = None,
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:        :param globals: Extend the environment :attr:`globals` with
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:            cached, its globals are updated with any new items.
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:        gs = self.make_globals(globals)
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:    def make_globals(
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:        """Make the globals map for a template. Any given template
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:        globals overlay the environment :attr:`globals`.
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:        template's globals to only affect that template, while changes
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:        to the environment's globals are still reflected.
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:        that merges the environment globals with the template globals.
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:        later changes to the environment's globals.
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:        However, avoid modifying any globals after a template is loaded.
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:        :param d: Dict of template-specific globals.
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:            environment globals.
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:        if self.globals_merge_mode == "copy":
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:            merged = dict(self.globals)
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:        return ChainMap(self.globals, d)
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:    globals: t.MutableMapping[str, t.Any]
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:        return env.from_string(source, template_class=cls)
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:        globals: t.MutableMapping[str, t.Any],
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:        """Creates a template object from compiled code and the globals.  This
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:        rv = cls._from_namespace(environment, namespace, globals)
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:        globals: t.MutableMapping[str, t.Any],
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:        return cls._from_namespace(environment, module_dict, globals)
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:        globals: t.MutableMapping[str, t.Any],
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:        t.globals = globals
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:        provided will be passed to the template.  Per default the globals
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:        is passed as is to the context without adding the globals.
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:            self.environment, self.name, self.blocks, vars, shared, self.globals, locals
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:        template's globals by default, but they can only be accessed via
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:        If there are new globals, we need to create a new module because
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:        to globals from the current context. This new module is not
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:        should have access to only the current template's globals.
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:            keys = ctx.globals_keys - self.globals.keys()
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:            keys = ctx.globals_keys - self.globals.keys()
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/sandbox.py:        self.globals["range"] = safe_range
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/runtime.py:    globals: t.MutableMapping[str, t.Any] | None = None,
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/runtime.py:        parent = dict(globals or (), **vars)
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/runtime.py:        environment, parent, template_name, blocks, globals=globals
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/runtime.py:        globals: t.MutableMapping[str, t.Any] | None = None,
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/runtime.py:        self.globals_keys = set() if globals is None else set(globals)
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/bccache.py:    def bytecode_from_string(self, string: bytes) -> None:
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/bccache.py:            bucket.bytecode_from_string(code)
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/meta.py:            if action == "resolve" and param not in self.environment.globals:
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/ext.py:        environment.globals["_"] = _gettext_alias
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/ext.py:        self.environment.globals.update(
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/ext.py:            self.environment.globals.pop(key, None)
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/debug.py:        template = tb.tb_frame.f_globals.get("__jinja_template__")
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/debug.py:    globals = {
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/debug.py:        exec(code, globals, locals)
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/compiler.py:        self.writeline("parent_template = environment.get_template(", node)
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/compiler.py:        self.write(f"{self.choose_async('await ')}environment.get_template(")
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 21s</sub>
+
+### ✅ `glob`
+
+**/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo**
+
+"src/**/*.py" in /tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo
+
+<details>
+<summary>25 matches</summary>
+
+```
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/nativetypes.py
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/visitor.py
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/utils.py
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/async_utils.py
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/idtracking.py
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/optimizer.py
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/tests.py
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/defaults.py
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/lexer.py
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/runtime.py
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/_identifier.py
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/bccache.py
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/loaders.py
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/sandbox.py
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/meta.py
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/__init__.py
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/compiler.py
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/constants.py
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/parser.py
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/filters.py
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/nodes.py
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/ext.py
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/exceptions.py
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/debug.py
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 22s</sub>
+
+### ✅ `bash`
+
+**Check status and reproduce bug**
+
+$ cd /tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo && git --no-pager status --short && echo '---' && docker exec bugbash-b10095e7 bash -lc 'cd /repo && python3 -m pytest tests/test_regression.py::TestBug::test_cached_extends[extends] tests/test_regression.py::TestBug::test_cached_extends[include] -xvs'
+
+<details>
+<summary>35 lines</summary>
+
+```
+?? final_prompt.txt
+---
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-8.3.5, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: anyio-4.9.0, timeout-2.4.0
+collecting ... collected 2 items
+
+tests/test_regression.py::TestBug::test_cached_extends[extends] FAILED
+
+=================================== FAILURES ===================================
+_____________________ TestBug.test_cached_extends[extends] _____________________
+
+self = <test_regression.TestBug object at 0x7ca56dfd6a70>, op = 'extends'
+
+    @pytest.mark.parametrize("op", ["extends", "include"])
+    def test_cached_extends(self, op):
+        env = Environment(
+            loader=DictLoader(
+                {"base": "{{ x }} {{ y }}", "main": f"{{% {op} 'base' %}}"}
+            )
+        )
+        env.globals["x"] = "x"
+        env.globals["y"] = "y"
+    
+        # template globals overlay env globals
+        tmpl = env.get_template("main", globals={"x": "bar"})
+>       assert tmpl.render() == "bar y"
+E       AssertionError: assert 'x y' == 'bar y'
+E         
+E         - bar y
+E         + x y
+
+tests/test_regression.py:716: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_regression.py::TestBug::test_cached_extends[extends] - Asse...
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+============================== 1 failed in 0.12s ===============================
+<exited with exit code 1>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 32s</sub>
+
+### 💬 Copilot
+
+I found the likely regression: the chained globals map is built in the wrong precedence order. I’m patching that now.
+
+---
+
+<sub>⏱️ 32s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py.**
+
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py (lines 300-430)
+
+<details>
+<summary>131 lines</summary>
+
+```
+300.         self,
+301.         block_start_string: str = BLOCK_START_STRING,
+302.         block_end_string: str = BLOCK_END_STRING,
+303.         variable_start_string: str = VARIABLE_START_STRING,
+304.         variable_end_string: str = VARIABLE_END_STRING,
+305.         comment_start_string: str = COMMENT_START_STRING,
+306.         comment_end_string: str = COMMENT_END_STRING,
+307.         line_statement_prefix: str | None = LINE_STATEMENT_PREFIX,
+308.         line_comment_prefix: str | None = LINE_COMMENT_PREFIX,
+309.         trim_blocks: bool = TRIM_BLOCKS,
+310.         lstrip_blocks: bool = LSTRIP_BLOCKS,
+311.         newline_sequence: "te.Literal['\\n', '\\r\\n', '\\r']" = NEWLINE_SEQUENCE,
+312.         keep_trailing_newline: bool = KEEP_TRAILING_NEWLINE,
+313.         extensions: t.Sequence[str | type["Extension"]] = (),
+314.         optimized: bool = True,
+315.         undefined: type[Undefined] = Undefined,
+316.         finalize: t.Callable[..., t.Any] | None = None,
+317.         autoescape: bool | t.Callable[[str | None], bool] = False,
+318.         loader: t.Optional["BaseLoader"] = None,
+319.         cache_size: int = 400,
+320.         auto_reload: bool = True,
+321.         bytecode_cache: t.Optional["BytecodeCache"] = None,
+322.         enable_async: bool = False,
+323.     ):
+324.         # !!Important notice!!
+325.         #   The constructor accepts quite a few arguments that should be
+326.         #   passed by keyword rather than position.  However it's important to
+327.         #   not change the order of arguments because it's used at least
+328.         #   internally in those cases:
+329.         #       -   spontaneous environments (i18n extension and Template)
+330.         #       -   unittests
+331.         #   If parameter changes are required only add parameters at the end
+332.         #   and don't change the arguments (or the defaults!) of the arguments
+333.         #   existing already.
+334. 
+335.         # lexer / parser information
+336.         self.block_start_string = block_start_string
+337.         self.block_end_string = block_end_string
+338.         self.variable_start_string = variable_start_string
+339.         self.variable_end_string = variable_end_string
+340.         self.comment_start_string = comment_start_string
+341.         self.comment_end_string = comment_end_string
+342.         self.line_statement_prefix = line_statement_prefix
+343.         self.line_comment_prefix = line_comment_prefix
+344.         self.trim_blocks = trim_blocks
+345.         self.lstrip_blocks = lstrip_blocks
+346.         self.newline_sequence = newline_sequence
+347.         self.keep_trailing_newline = keep_trailing_newline
+348. 
+349.         # runtime information
+350.         self.undefined: type[Undefined] = undefined
+351.         self.optimized = optimized
+352.         self.finalize = finalize
+353.         self.autoescape = autoescape
+354. 
+355.         # defaults
+356.         self.filters = DEFAULT_FILTERS.copy()
+357.         self.tests = DEFAULT_TESTS.copy()
+358.         self.globals = DEFAULT_NAMESPACE.copy()
+359. 
+360.         # Globals merge strategy: "chain" uses ChainMap for layered lookups,
+361.         # "copy" creates a flat dict copy for simpler introspection.
+362.         self.globals_merge_mode: str = "chain"
+363. 
+364.         # set the loader provided
+365.         self.loader = loader
+366.         self.cache = create_cache(cache_size)
+367.         self.bytecode_cache = bytecode_cache
+368.         self.auto_reload = auto_reload
+369. 
+370.         # configurable policies
+371.         self.policies = DEFAULT_POLICIES.copy()
+372. 
+373.         # load extensions
+374.         self.extensions = load_extensions(self, extensions)
+375. 
+376.         self.is_async = enable_async
+377. 
+378.         # Render depth tracking to guard against infinite recursion
+379.         # from circular template includes or deeply nested renders.
+380.         self.max_render_depth: int | None = 128
+381.         self._current_render_depth = 0
+382. 
+383.         _environment_config_check(self)
+384. 
+385.     def add_extension(self, extension: str | type["Extension"]) -> None:
+386.         """Adds an extension after the environment was created.
+387. 
+388.         .. versionadded:: 2.5
+389.         """
+390.         self.extensions.update(load_extensions(self, [extension]))
+391. 
+392.     def extend(self, **attributes: t.Any) -> None:
+393.         """Add the items to the instance of the environment if they do not exist
+394.         yet.  This is used by :ref:`extensions <writing-extensions>` to register
+395.         callbacks and configuration values without breaking inheritance.
+396.         """
+397.         for key, value in attributes.items():
+398.             if not hasattr(self, key):
+399.                 setattr(self, key, value)
+400. 
+401.     def overlay(
+402.         self,
+403.         block_start_string: str = missing,
+404.         block_end_string: str = missing,
+405.         variable_start_string: str = missing,
+406.         variable_end_string: str = missing,
+407.         comment_start_string: str = missing,
+408.         comment_end_string: str = missing,
+409.         line_statement_prefix: str | None = missing,
+410.         line_comment_prefix: str | None = missing,
+411.         trim_blocks: bool = missing,
+412.         lstrip_blocks: bool = missing,
+413.         newline_sequence: "te.Literal['\\n', '\\r\\n', '\\r']" = missing,
+414.         keep_trailing_newline: bool = missing,
+415.         extensions: t.Sequence[str | type["Extension"]] = missing,
+416.         optimized: bool = missing,
+417.         undefined: type[Undefined] = missing,
+418.         finalize: t.Callable[..., t.Any] | None = missing,
+419.         autoescape: bool | t.Callable[[str | None], bool] = missing,
+420.         loader: t.Optional["BaseLoader"] = missing,
+421.         cache_size: int = missing,
+422.         auto_reload: bool = missing,
+423.         bytecode_cache: t.Optional["BytecodeCache"] = missing,
+424.         enable_async: bool = missing,
+425.         globals_merge_mode: str = missing,
+426.     ) -> "te.Self":
+427.         """Create a new overlay environment that shares all the data with the
+428.         current environment except for cache and the overridden attributes.
+429.         Extensions cannot be removed for an overlayed environment.  An overlayed
+430.         environment automatically gets all the extensions of the environment it
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 32s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py.**
+
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py (lines 930-1045)
+
+<details>
+<summary>116 lines</summary>
+
+```
+930. 
+931.         .. versionadded:: 2.4
+932.         """
+933.         assert self.loader is not None, "No loader configured."
+934.         names = self.loader.list_templates()
+935. 
+936.         if extensions is not None:
+937.             if filter_func is not None:
+938.                 raise TypeError(
+939.                     "either extensions or filter_func can be passed, but not both"
+940.                 )
+941. 
+942.             def filter_func(x: str) -> bool:
+943.                 return "." in x and x.rsplit(".", 1)[1] in extensions
+944. 
+945.         if filter_func is not None:
+946.             names = [name for name in names if filter_func(name)]
+947. 
+948.         return names
+949. 
+950.     def handle_exception(self, source: str | None = None) -> "te.NoReturn":
+951.         """Exception handling helper.  This is used internally to either raise
+952.         rewritten exceptions or return a rendered traceback for the template.
+953.         """
+954.         from .debug import rewrite_traceback_stack
+955. 
+956.         raise rewrite_traceback_stack(source=source)
+957. 
+958.     def join_path(self, template: str, parent: str) -> str:
+959.         """Join a template with the parent.  By default all the lookups are
+960.         relative to the loader root so this method returns the `template`
+961.         parameter unchanged, but if the paths should be relative to the
+962.         parent template, this function can be used to calculate the real
+963.         template name.
+964. 
+965.         Subclasses may override this method and implement template path
+966.         joining here.
+967.         """
+968.         return template
+969. 
+970.     @internalcode
+971.     def _load_template(
+972.         self, name: str, globals: t.MutableMapping[str, t.Any] | None
+973.     ) -> "Template":
+974.         if self.loader is None:
+975.             raise TypeError("no loader for this environment specified")
+976.         cache_key = (weakref.ref(self.loader), name)
+977.         if self.cache is not None:
+978.             template = self.cache.get(cache_key)
+979.             if template is not None and (
+980.                 not self.auto_reload or template.is_up_to_date
+981.             ):
+982.                 # template.globals is a ChainMap, modifying it will only
+983.                 # affect the template, not the environment globals.
+984.                 if globals:
+985.                     template.globals.update(globals)
+986. 
+987.                 return template
+988. 
+989.         template = self.loader.load(self, name, self.make_globals(globals))
+990. 
+991.         if self.cache is not None:
+992.             self.cache[cache_key] = template
+993.         return template
+994. 
+995.     @internalcode
+996.     def get_template(
+997.         self,
+998.         name: t.Union[str, "Template"],
+999.         parent: str | None = None,
+1000.         globals: t.MutableMapping[str, t.Any] | None = None,
+1001.     ) -> "Template":
+1002.         """Load a template by name with :attr:`loader` and return a
+1003.         :class:`Template`. If the template does not exist a
+1004.         :exc:`TemplateNotFound` exception is raised.
+1005. 
+1006.         :param name: Name of the template to load. When loading
+1007.             templates from the filesystem, "/" is used as the path
+1008.             separator, even on Windows.
+1009.         :param parent: The name of the parent template importing this
+1010.             template. :meth:`join_path` can be used to implement name
+1011.             transformations with this.
+1012.         :param globals: Extend the environment :attr:`globals` with
+1013.             these extra variables available for all renders of this
+1014.             template. If the template has already been loaded and
+1015.             cached, its globals are updated with any new items.
+1016. 
+1017.         .. versionchanged:: 3.0
+1018.             If a template is loaded from cache, ``globals`` will update
+1019.             the template's globals instead of ignoring the new values.
+1020. 
+1021.         .. versionchanged:: 2.4
+1022.             If ``name`` is a :class:`Template` object it is returned
+1023.             unchanged.
+1024.         """
+1025.         if isinstance(name, Template):
+1026.             return name
+1027.         if parent is not None:
+1028.             name = self.join_path(name, parent)
+1029. 
+1030.         return self._load_template(name, globals)
+1031. 
+1032.     @internalcode
+1033.     def select_template(
+1034.         self,
+1035.         names: t.Iterable[t.Union[str, "Template"]],
+1036.         parent: str | None = None,
+1037.         globals: t.MutableMapping[str, t.Any] | None = None,
+1038.     ) -> "Template":
+1039.         """Like :meth:`get_template`, but tries loading multiple names.
+1040.         If none of the names can be loaded a :exc:`TemplatesNotFound`
+1041.         exception is raised.
+1042. 
+1043.         :param names: List of template names to try loading in order.
+1044.         :param parent: The name of the parent template importing this
+1045.             template. :meth:`join_path` can be used to implement name
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 32s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/loaders.py.**
+
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/loaders.py (lines 1-140)
+
+<details>
+<summary>140 lines</summary>
+
+```
+1. """API and implementations for loading templates from different data
+2. sources.
+3. """
+4. 
+5. import importlib.util
+6. import os
+7. import posixpath
+8. import sys
+9. import typing as t
+10. import weakref
+11. import zipimport
+12. from collections import abc
+13. from hashlib import sha1
+14. from importlib import import_module
+15. from types import ModuleType
+16. 
+17. from .exceptions import TemplateNotFound
+18. from .utils import internalcode
+19. 
+20. if t.TYPE_CHECKING:
+21.     from .environment import Environment
+22.     from .environment import Template
+23. 
+24. 
+25. def split_template_path(template: str) -> list[str]:
+26.     """Split a path into segments and perform a sanity check.  If it detects
+27.     '..' in the path it will raise a `TemplateNotFound` error.
+28.     """
+29.     pieces = []
+30.     for piece in template.split("/"):
+31.         if (
+32.             os.sep in piece
+33.             or (os.path.altsep and os.path.altsep in piece)
+34.             or piece == os.path.pardir
+35.         ):
+36.             raise TemplateNotFound(template)
+37.         elif piece and piece != ".":
+38.             pieces.append(piece)
+39.     return pieces
+40. 
+41. 
+42. class BaseLoader:
+43.     """Baseclass for all loaders.  Subclass this and override `get_source` to
+44.     implement a custom loading mechanism.  The environment provides a
+45.     `get_template` method that calls the loader's `load` method to get the
+46.     :class:`Template` object.
+47. 
+48.     A very basic example for a loader that looks up templates on the file
+49.     system could look like this::
+50. 
+51.         from jinja2 import BaseLoader, TemplateNotFound
+52.         from os.path import join, exists, getmtime
+53. 
+54.         class MyLoader(BaseLoader):
+55. 
+56.             def __init__(self, path):
+57.                 self.path = path
+58. 
+59.             def get_source(self, environment, template):
+60.                 path = join(self.path, template)
+61.                 if not exists(path):
+62.                     raise TemplateNotFound(template)
+63.                 mtime = getmtime(path)
+64.                 with open(path) as f:
+65.                     source = f.read()
+66.                 return source, path, lambda: mtime == getmtime(path)
+67.     """
+68. 
+69.     #: if set to `False` it indicates that the loader cannot provide access
+70.     #: to the source of templates.
+71.     #:
+72.     #: .. versionadded:: 2.4
+73.     has_source_access = True
+74. 
+75.     def get_source(
+76.         self, environment: "Environment", template: str
+77.     ) -> tuple[str, str | None, t.Callable[[], bool] | None]:
+78.         """Get the template source, filename and reload helper for a template.
+79.         It's passed the environment and template name and has to return a
+80.         tuple in the form ``(source, filename, uptodate)`` or raise a
+81.         `TemplateNotFound` error if it can't locate the template.
+82. 
+83.         The source part of the returned tuple must be the source of the
+84.         template as a string. The filename should be the name of the
+85.         file on the filesystem if it was loaded from there, otherwise
+86.         ``None``. The filename is used by Python for the tracebacks
+87.         if no loader extension is used.
+88. 
+89.         The last item in the tuple is the `uptodate` function.  If auto
+90.         reloading is enabled it's always called to check if the template
+91.         changed.  No arguments are passed so the function must store the
+92.         old state somewhere (for example in a closure).  If it returns `False`
+93.         the template will be reloaded.
+94.         """
+95.         if not self.has_source_access:
+96.             raise RuntimeError(
+97.                 f"{type(self).__name__} cannot provide access to the source"
+98.             )
+99.         raise TemplateNotFound(template)
+100. 
+101.     def list_templates(self) -> list[str]:
+102.         """Iterates over all templates.  If the loader does not support that
+103.         it should raise a :exc:`TypeError` which is the default behavior.
+104.         """
+105.         raise TypeError("this loader cannot iterate over all templates")
+106. 
+107.     @internalcode
+108.     def load(
+109.         self,
+110.         environment: "Environment",
+111.         name: str,
+112.         globals: t.MutableMapping[str, t.Any] | None = None,
+113.     ) -> "Template":
+114.         """Loads a template.  This method looks up the template in the cache
+115.         or loads one by calling :meth:`get_source`.  Subclasses should not
+116.         override this method as loaders working on collections of other
+117.         loaders (such as :class:`PrefixLoader` or :class:`ChoiceLoader`)
+118.         will not call this method but `get_source` directly.
+119.         """
+120.         code = None
+121.         if globals is None:
+122.             globals = {}
+123. 
+124.         # first we try to get the source for this template together
+125.         # with the filename and the uptodate function.
+126.         source, filename, uptodate = self.get_source(environment, name)
+127. 
+128.         # try to load the code from the bytecode cache if there is a
+129.         # bytecode cache configured.
+130.         bcc = environment.bytecode_cache
+131.         if bcc is not None:
+132.             bucket = bcc.get_bucket(environment, name, filename, source)
+133.             code = bucket.code
+134. 
+135.         # if we don't have code so far (not cached, no longer up to
+136.         # date) etc. we compile the template
+137.         if code is None:
+138.             code = environment.compile(source, name, filename)
+139. 
+140.         # if the bytecode cache is available and the bucket doesn't
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 37s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py.**
+
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py (lines 1070-1145)
+
+<details>
+<summary>76 lines</summary>
+
+```
+1070.         if not names:
+1071.             raise TemplatesNotFound(
+1072.                 message="Tried to select from an empty list of templates."
+1073.             )
+1074. 
+1075.         for name in names:
+1076.             if isinstance(name, Template):
+1077.                 return name
+1078.             if parent is not None:
+1079.                 name = self.join_path(name, parent)
+1080.             try:
+1081.                 return self._load_template(name, globals)
+1082.             except (TemplateNotFound, UndefinedError):
+1083.                 pass
+1084.         raise TemplatesNotFound(names)  # type: ignore
+1085. 
+1086.     @internalcode
+1087.     def get_or_select_template(
+1088.         self,
+1089.         template_name_or_list: t.Union[str, "Template", list[t.Union[str, "Template"]]],
+1090.         parent: str | None = None,
+1091.         globals: t.MutableMapping[str, t.Any] | None = None,
+1092.     ) -> "Template":
+1093.         """Use :meth:`select_template` if an iterable of template names
+1094.         is given, or :meth:`get_template` if one name is given.
+1095. 
+1096.         .. versionadded:: 2.3
+1097.         """
+1098.         if isinstance(template_name_or_list, (str, Undefined)):
+1099.             return self.get_template(template_name_or_list, parent, globals)
+1100.         elif isinstance(template_name_or_list, Template):
+1101.             return template_name_or_list
+1102.         return self.select_template(template_name_or_list, parent, globals)
+1103. 
+1104.     def from_string(
+1105.         self,
+1106.         source: str | nodes.Template,
+1107.         globals: t.MutableMapping[str, t.Any] | None = None,
+1108.         template_class: type["Template"] | None = None,
+1109.     ) -> "Template":
+1110.         """Load a template from a source string without using
+1111.         :attr:`loader`.
+1112. 
+1113.         :param source: Jinja source to compile into a template.
+1114.         :param globals: Extend the environment :attr:`globals` with
+1115.             these extra variables available for all renders of this
+1116.             template. If the template has already been loaded and
+1117.             cached, its globals are updated with any new items.
+1118.         :param template_class: Return an instance of this
+1119.             :class:`Template` class.
+1120.         """
+1121.         gs = self.make_globals(globals)
+1122.         cls = template_class or self.template_class
+1123.         return cls.from_code(self, self.compile(source), gs, None)
+1124. 
+1125.     def make_globals(
+1126.         self, d: t.MutableMapping[str, t.Any] | None
+1127.     ) -> t.MutableMapping[str, t.Any]:
+1128.         """Make the globals map for a template. Any given template
+1129.         globals overlay the environment :attr:`globals`.
+1130. 
+1131.         When using ``"chain"`` merge mode (the default), returns a
+1132.         :class:`collections.ChainMap`. This allows any changes to a
+1133.         template's globals to only affect that template, while changes
+1134.         to the environment's globals are still reflected.
+1135. 
+1136.         When using ``"copy"`` merge mode, returns a plain :class:`dict`
+1137.         that merges the environment globals with the template globals.
+1138.         This provides a flat snapshot that is simpler but does not reflect
+1139.         later changes to the environment's globals.
+1140. 
+1141.         However, avoid modifying any globals after a template is loaded.
+1142. 
+1143.         :param d: Dict of template-specific globals.
+1144. 
+1145.         .. versionchanged:: 3.0
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 37s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "globals_merge_mode|make_globals\\(",
+  "path": "/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2",
+  "output_mode": "content",
+  "glob": "*.py",
+  "n": true
+}
+```
+
+</details>
+
+<details>
+<summary>8 lines</summary>
+
+```
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:    assert getattr(environment, "globals_merge_mode", "chain") in {
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:    }, "'globals_merge_mode' must be one of 'chain' or 'copy'."
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:        self.globals_merge_mode: str = "chain"
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:        globals_merge_mode: str = missing,
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:        template = self.loader.load(self, name, self.make_globals(globals))
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:        gs = self.make_globals(globals)
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:    def make_globals(
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py:        if self.globals_merge_mode == "copy":
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 41s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py.**
+
+/tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py (lines 1145-1185)
+
+<details>
+<summary>41 lines</summary>
+
+```
+1145.         .. versionchanged:: 3.0
+1146.             Use :class:`collections.ChainMap` to always prevent mutating
+1147.             environment globals.
+1148.         """
+1149.         if d is None:
+1150.             d = {}
+1151. 
+1152.         if self.globals_merge_mode == "copy":
+1153.             merged = dict(self.globals)
+1154.             merged.update(d)
+1155.             return merged
+1156. 
+1157.         return ChainMap(self.globals, d)
+1158. 
+1159. 
+1160. class Template:
+1161.     """A compiled template that can be rendered.
+1162. 
+1163.     Use the methods on :class:`Environment` to create or load templates.
+1164.     The environment is used to configure how templates are compiled and
+1165.     behave.
+1166. 
+1167.     It is also possible to create a template object directly. This is
+1168.     not usually recommended. The constructor takes most of the same
+1169.     arguments as :class:`Environment`. All templates created with the
+1170.     same environment arguments share the same ephemeral ``Environment``
+1171.     instance behind the scenes.
+1172. 
+1173.     A template object should be considered immutable. Modifications on
+1174.     the object are not supported.
+1175.     """
+1176. 
+1177.     #: Type of environment to create when creating a template directly
+1178.     #: rather than through an existing environment.
+1179.     environment_class: type[Environment] = Environment
+1180. 
+1181.     environment: Environment
+1182.     globals: t.MutableMapping[str, t.Any]
+1183.     name: str | None
+1184.     filename: str | None
+1185.     blocks: dict[str, t.Callable[[Context], t.Iterator[str]]]
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 53s</sub>
+
+### ✅ `apply_patch`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+"*** Begin Patch\n*** Update File: /tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py\n@@\n-        return ChainMap(self.globals, d)\n+        return ChainMap(d, self.globals)\n*** End Patch\n"
+```
+
+</details>
+
+```
+Modified 1 file(s): /tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo/src/jinja2/environment.py
+```
+
+
+---
+
+<sub>⏱️ 1m 1s</sub>
+
+### 💬 Copilot
+
+The precedence fix is in; I’m running the regression checks and the full suite now.
+
+---
+
+<sub>⏱️ 1m 5s</sub>
+
+### ✅ `bash`
+
+**Run regression and full pytest**
+
+$ cd /tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo && docker exec bugbash-b10095e7 bash -lc 'cd /repo && python3 -m pytest tests/test_regression.py::TestBug::test_cached_extends[extends] tests/test_regression.py::TestBug::test_cached_extends[include] -xvs && python3 -m pytest -q'
+
+<details>
+<summary>25 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-8.3.5, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: anyio-4.9.0, timeout-2.4.0
+collecting ... collected 2 items
+
+tests/test_regression.py::TestBug::test_cached_extends[extends] PASSED
+tests/test_regression.py::TestBug::test_cached_extends[include] PASSED
+
+============================== 2 passed in 0.03s ===============================
+........................................................................ [  7%]
+........................................................................ [ 15%]
+........................................................................ [ 23%]
+........................................................................ [ 31%]
+........................................................................ [ 39%]
+........................................................................ [ 47%]
+........................................................................ [ 55%]
+........................................................................ [ 63%]
+........................................................................ [ 71%]
+........................................................................ [ 79%]
+........................................................................ [ 86%]
+........................................................................ [ 94%]
+...............................................                          [100%]
+911 passed in 2.94s
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 10s</sub>
+
+### ✅ `bash`
+
+**Show final patch**
+
+$ cd /tmp/bugbash_feature-jinja-globals_merge_strategy-data_handling-89471031_goldeneye_hpmwc9o1/repo && git --no-pager diff -- src/jinja2/environment.py
+
+<details>
+<summary>11 lines</summary>
+
+```diff
+diff --git a/src/jinja2/environment.py b/src/jinja2/environment.py
+index 04756d3..eaeaf9e 100644
+--- a/src/jinja2/environment.py
++++ b/src/jinja2/environment.py
+@@ -1154,7 +1154,7 @@ class Environment:
+             merged.update(d)
+             return merged
+ 
+-        return ChainMap(self.globals, d)
++        return ChainMap(d, self.globals)
+ 
+ 
+ class Template:
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 18s</sub>
+
+### 💬 Copilot
+
+Fixed: template-specific globals override environment globals again for cached templates, including `extends` and `include`.
+
+The patch is a one-line precedence correction in `src/jinja2/environment.py`, changing the `ChainMap` order in `Environment.make_globals()` so per-template globals are checked first instead of being shadowed by environment defaults. The targeted regression and full test suite are passing.
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
